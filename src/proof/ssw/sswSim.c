@@ -133,6 +133,21 @@ int Ssw_SmlObjsAreEqualWord( Ssw_Sml_t * p, Aig_Obj_t * pObj0, Aig_Obj_t * pObj1
     return 1;
 }
 
+unsigned Ssw_SmlObjHashWordCb( void * p, Aig_Obj_t * pObj )
+{
+    return Ssw_SmlObjHashWord( (Ssw_Sml_t *)p, pObj );
+}
+
+int Ssw_SmlObjIsConstWordCb( void * p, Aig_Obj_t * pObj )
+{
+    return Ssw_SmlObjIsConstWord( (Ssw_Sml_t *)p, pObj );
+}
+
+int Ssw_SmlObjsAreEqualWordCb( void * p, Aig_Obj_t * pObj0, Aig_Obj_t * pObj1 )
+{
+    return Ssw_SmlObjsAreEqualWord( (Ssw_Sml_t *)p, pObj0, pObj1 );
+}
+
 /**Function*************************************************************
 
   Synopsis    [Returns 1 if the node appears to be constant 1 candidate.]
