@@ -321,6 +321,16 @@ int Abc_NtkBddToMuxesPerformGlo( Abc_Ntk_t * pNtk, Abc_Ntk_t * pNtkNew, int Limi
     return 1;
 }
 
+static void Abc_NtkStopBddMan( void * p )
+{
+    Extra_StopManager( (DdManager *)p );
+}
+
+static void Abc_NtkDerefBddNode( void * pMan, void * pNode )
+{
+    Cudd_RecursiveDeref( (DdManager *)pMan, (DdNode *)pNode );
+}
+
 /**Function*************************************************************
 
   Synopsis    [Derives global BDDs for the COs of the network.]
@@ -347,7 +357,7 @@ void * Abc_NtkBuildGlobalBdds( Abc_Ntk_t * pNtk, int nBddSizeMax, int fDropInter
     // start the manager
     assert( Abc_NtkGlobalBdd(pNtk) == NULL );
     dd = Cudd_Init( Abc_NtkCiNum(pNtk), 0, CUDD_UNIQUE_SLOTS, CUDD_CACHE_SLOTS, 0 );
-    pAttMan = Vec_AttAlloc( Abc_NtkObjNumMax(pNtk) + 1, dd, (void (*)(void*))Extra_StopManager, NULL, (void (*)(void*,void*))Cudd_RecursiveDeref );
+    pAttMan = Vec_AttAlloc( Abc_NtkObjNumMax(pNtk) + 1, dd, Abc_NtkStopBddMan, NULL, Abc_NtkDerefBddNode );
     Vec_PtrWriteEntry( pNtk->vAttrs, VEC_ATTR_GLOBAL_BDD, pAttMan );
 
     // set reordering

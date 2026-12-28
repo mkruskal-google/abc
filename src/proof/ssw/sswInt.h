@@ -269,6 +269,9 @@ extern int           Ssw_FilterUsingSemi( Ssw_Man_t * pMan, int fCheckTargets, i
 extern unsigned      Ssw_SmlObjHashWord( Ssw_Sml_t * p, Aig_Obj_t * pObj );
 extern int           Ssw_SmlObjIsConstWord( Ssw_Sml_t * p, Aig_Obj_t * pObj );
 extern int           Ssw_SmlObjsAreEqualWord( Ssw_Sml_t * p, Aig_Obj_t * pObj0, Aig_Obj_t * pObj1 );
+extern unsigned      Ssw_SmlObjHashWordCb( void * p, Aig_Obj_t * pObj );
+extern int           Ssw_SmlObjIsConstWordCb( void * p, Aig_Obj_t * pObj );
+extern int           Ssw_SmlObjsAreEqualWordCb( void * p, Aig_Obj_t * pObj0, Aig_Obj_t * pObj1 );
 extern int           Ssw_SmlObjIsConstBit( void * p, Aig_Obj_t * pObj );
 extern int           Ssw_SmlObjsAreEqualBit( void * p, Aig_Obj_t * pObj0, Aig_Obj_t * pObj1 );
 extern void          Ssw_SmlAssignRandomFrame( Ssw_Sml_t * p, Aig_Obj_t * pObj, int iFrame );

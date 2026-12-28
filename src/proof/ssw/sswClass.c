@@ -630,7 +630,7 @@ if ( fVerbose )
 
     // set comparison procedures
 clk = Abc_Clock();
-    Ssw_ClassesSetData( p, pSml, (unsigned(*)(void *,Aig_Obj_t *))Ssw_SmlObjHashWord, (int(*)(void *,Aig_Obj_t *))Ssw_SmlObjIsConstWord, (int(*)(void *,Aig_Obj_t *,Aig_Obj_t *))Ssw_SmlObjsAreEqualWord );
+    Ssw_ClassesSetData( p, pSml, Ssw_SmlObjHashWordCb, Ssw_SmlObjIsConstWordCb, Ssw_SmlObjsAreEqualWordCb );
 
     // collect nodes to be considered as candidates
     vCands = Vec_PtrAlloc( 1000 );
